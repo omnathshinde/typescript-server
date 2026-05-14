@@ -16,16 +16,26 @@
 		"start": "node dist/server.js",
 		"publish": "tsc && node dist/server.js",
 		"format": "prettier --write .",
-		"format:check": "prettier --check ."
+		"format:check": "prettier --check .",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix"
 	},
 	"dependencies": {
 		"express": "^5.2.1"
 	},
 	"devDependencies": {
+		"@eslint/js": "^9.39.4",
 		"@types/express": "^5.0.6",
-		"@types/node": "^25.6.2",
+		"@types/node": "^25.7.0",
+		"eslint": "^9.39.4",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-import": "^2.32.0",
+		"eslint-plugin-prettier": "^5.5.5",
+		"eslint-plugin-simple-import-sort": "^13.0.0",
+		"globals": "^17.6.0",
 		"prettier": "^3.8.3",
 		"tsx": "^4.21.0",
-		"typescript": "^6.0.3"
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.59.3"
 	}
 }
