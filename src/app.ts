@@ -1,18 +1,15 @@
 import express from "express";
 
-import userRoutes from "#src/routes/user.routes.js";
+import routes from "#src/routes.js";
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/", (_req, res) => {
-	res.status(200).json({
-		success: true,
-		message: "Express TypeScript Server Running",
-	});
-});
+app.use("", routes);
 
-app.use("/api/users", userRoutes);
+app.use((_req, res) => {
+	return res.status(404).json({ message: "API is running", author: "Omnath Shinde" });
+});
 
 export default app;
