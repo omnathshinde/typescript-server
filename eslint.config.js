@@ -1,7 +1,6 @@
 import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import prettierConfig from "eslint-config-prettier";
-import pluginImport from "eslint-plugin-import";
 import pluginPrettier from "eslint-plugin-prettier";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import globals from "globals";
@@ -15,7 +14,6 @@ export default defineConfig([
 		files: ["**/*.{js,mjs,cjs,ts,mts,cts}"],
 		plugins: {
 			js,
-			import: pluginImport,
 			prettier: pluginPrettier,
 			"simple-import-sort": simpleImportSort,
 		},
@@ -26,14 +24,20 @@ export default defineConfig([
 		rules: {
 			"prettier/prettier": "error",
 			// Import Sorting Rules
-			"simple-import-sort/imports": "error",
+			"simple-import-sort/imports": [
+				"error",
+				{
+					groups: [
+						["^node:"],
+						["^@?\\w"],
+						["^#"],
+						["^\\u0000"],
+						["^\\.\\.(?!/?$)", "^\\.\\./?$"],
+						["^\\./(?=.*/)(?!/?$)", "^\\.(?!/?$)", "^\\./?$"],
+					],
+				},
+			],
 			"simple-import-sort/exports": "error",
-			// Import Rules
-			"import/first": "error",
-			"import/newline-after-import": "error",
-			"import/no-duplicates": "error",
-			// Custom Rules
-			"import/no-relative-parent-imports": "error",
 			"no-restricted-imports": [
 				"error",
 				{
@@ -47,6 +51,13 @@ export default defineConfig([
 			],
 			// Typescript-Specific Rules
 			"no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+			"@typescript-eslint/no-unused-vars": [
+				"warn",
+				{
+					argsIgnorePattern: "^_",
+					varsIgnorePattern: "^_",
+				},
+			],
 		},
 	},
 	prettierConfig,

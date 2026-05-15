@@ -1,18 +1,8 @@
-import type { Request, Response } from "express";
-import express from "express";
+import app from "#src/app.js";
 
-const app = express();
+import "dotenv/config";
 
-const PORT = 3000;
-
-app.use(express.json());
-
-app.get("/", (_req: Request, res: Response) => {
-	res.status(200).json({
-		success: true,
-		message: "Express TypeScript Server Running",
-	});
-});
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
 	console.log(`🚀 Server running on http://localhost:${PORT}`);
