@@ -10,6 +10,6 @@ const router = Router();
 router.get("/", user.getAll);
 router.post("/", validate(validation.create), user.create);
 router.get("/:id", validate(validation.userId), user.getOne);
-router.delete("/:id", validate(validation.userId), user.destory);
+router.delete("/:id", validate(validation.userId), user.destroy);
 
 export default router;

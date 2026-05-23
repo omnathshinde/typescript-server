@@ -14,10 +14,6 @@ app.use(logsHandler);
 app.use(responseHandler);
 app.use("", routes);
 
-app.get("/health", (_req: express.Request, res: express.Response) => {
-	return res.status(200).json({ status: "ok" });
-});
-
 app.use((_req: express.Request, res: express.Response) => {
 	return res.status(404).json({ message: "API is running", author: "Omnath Shinde" });
 });

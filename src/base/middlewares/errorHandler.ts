@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import type { NextFunction, Request, Response } from "express";
 import type { HttpError } from "http-errors";
+import { StatusCodes } from "http-status-codes";
 
 import prismaErrorHandler from "#src/base/errors/prismaError.js";
 
@@ -17,9 +18,9 @@ export default (
 ) => {
 	req.log.error(error);
 	if (error instanceof Prisma.PrismaClientValidationError) {
-		return res.status(400).json({
+		return res.status(StatusCodes.BAD_REQUEST).json({
 			success: false,
-			statusCode: 400,
+			statusCode: StatusCodes.BAD_REQUEST,
 			message: "Invalid request data",
 			errors: null,
 		});
@@ -35,7 +36,7 @@ export default (
 		});
 	}
 
-	const statusCode = error.statusCode || 500;
+	const statusCode = error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR;
 	return res.status(statusCode).json({
 		success: false,
 		statusCode,
