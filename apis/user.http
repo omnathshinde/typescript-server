@@ -1,11 +1,14 @@
 @url = http://localhost:3000/user
 
-### Get all user
+### Read all user
 GET {{url}}
 Content-Type: application/json
 
+### Read a user
+GET {{url}}/cmpi6nglc0000uzw0d0gb6yd7
+Content-Type: application/json
 
-### Create user
+### Create a user
 POST {{url}}
 Content-Type: application/json
 
@@ -15,3 +18,6 @@ Content-Type: application/json
   "password": "123456"
 }
 
+### Delete user
+DELETE {{url}}/cmpi8ez0b0000uztcf0t5rrx8
+Content-Type: application/json
