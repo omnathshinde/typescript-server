@@ -2,6 +2,8 @@ import "dotenv/config";
 
 import { z } from "zod";
 
+import logger from "./logger.js";
+
 const envSchema = z.object({
 	NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
 	PORT: z.coerce.number().default(3000),
@@ -25,7 +27,7 @@ const envSchema = z.object({
 const parsedEnv = envSchema.safeParse(process.env);
 
 if (!parsedEnv.success) {
-	console.error("❌ Invalid environment variables:", parsedEnv.error);
+	logger.error({ "Invalid environment variables:": parsedEnv.error });
 
 	process.exit(1);
 }

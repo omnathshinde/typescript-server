@@ -4,6 +4,7 @@ import https from "node:https";
 
 import app from "#src/app.js";
 import { env } from "#src/configs/env.js";
+import logger from "#src/configs/logger.js";
 
 let server;
 
@@ -28,27 +29,27 @@ if (env.HTTPS) {
 
 		server = https.createServer(sslOptions, app);
 
-		console.log("🔐 HTTPS server enabled");
+		logger.info("HTTPS server enabled");
 	} catch (error) {
-		console.error("❌ HTTPS setup failed:", error);
+		logger.error(error);
 		process.exit(1);
 	}
 } else {
 	server = http.createServer(app);
-	console.log("🌍 HTTP server enabled");
+	logger.info("HTTP server enabled");
 }
 
 // 🚀 Start Server
 server.listen(env.PORT, () => {
-	console.log(`
-    🚀 Server Running Environment : ${env.NODE_ENV}
-    🔗 URL : ${env.HTTPS ? "https" : "http"}://${env.HOST}:${env.PORT}
-	`);
+	logger.info({
+		"Server Running Environment": `${env.NODE_ENV}`,
+		URL: `${env.HTTPS ? "https" : "http"}://${env.HOST}:${env.PORT}`,
+	});
 });
 
 // ⚠️ Graceful Shutdown
 process.on("SIGINT", async () => {
-	console.log("🛑 Gracefully shutting down...");
+	logger.info("Gracefully shutting down...");
 	server.close(() => {
 		process.exit(0);
 	});
