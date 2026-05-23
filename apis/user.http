@@ -13,11 +13,12 @@ POST {{url}}
 Content-Type: application/json
 
 {
-  "name": "Omnath",
-  "email": "omnath@gmail.com",
+  "name": "Omnath1",
+  "email": "omnath1@gmail.com",
+  "username": "omb",
   "password": "123456"
 }
 
 ### Delete user
-DELETE {{url}}/cmpi8ez0b0000uztcf0t5rrx8
+DELETE {{url}}/cmpis1ksl0000uzhwsm4j2k9i
 Content-Type: application/json
