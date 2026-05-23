@@ -3,7 +3,7 @@ import http from "node:http";
 import https from "node:https";
 
 import app from "#src/app.js";
-import { env } from "#src/configs/env.js";
+import env from "#src/configs/env.js";
 import logger from "#src/configs/logger.js";
 
 let server;
