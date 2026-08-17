@@ -11,7 +11,7 @@ export const getAll = async (_req: Request, res: Response) => {
 export const getOne = async (_req: Request, res: Response) => {
 	const { params } = res.locals.validated;
 	const user = await prisma.user.findUnique({
-		where: { id: params.id },
+		where: { id: params.id, status: true },
 	});
 	if (!user) {
 		res.sendError(StatusCodes.NOT_FOUND, "User not found");
@@ -34,11 +34,38 @@ export const create = async (req: Request, res: Response) => {
 export const destroy = async (_req: Request, res: Response) => {
 	const { params } = res.locals.validated;
 	const user = await prisma.user.findUnique({
-		where: { id: params.id },
+		where: { id: params.id, status: true },
 	});
 	if (!user) {
 		return res.sendError(StatusCodes.NOT_FOUND, "User not found");
 	}
 	await prisma.user.delete({ where: { id: params.id } });
 	return res.sendSuccess(200, "User deleted successfully", null);
+};
+
+export const restore = async (_req: Request, res: Response) => {
+	const { params } = res.locals.validated;
+	const user = await prisma.user.findFirst({
+		where: {
+			id: params.id,
+			status: false,
+		},
+	});
+
+	if (!user) {
+		return res.sendError(StatusCodes.NOT_FOUND, "Deleted user not found");
+	}
+
+	const restoredUser = await prisma.user.update({
+		where: {
+			id: params.id,
+		},
+		data: {
+			status: true,
+			deletedAt: null,
+			deletedBy: null,
+		},
+	});
+
+	return res.sendSuccess(StatusCodes.OK, "User restored successfully", restoredUser);
 };

@@ -11,5 +11,6 @@ router.get("/", user.getAll);
 router.post("/", validate(validation.create), user.create);
 router.get("/:id", validate(validation.userId), user.getOne);
 router.delete("/:id", validate(validation.userId), user.destroy);
+router.patch("/restore/:id", validate(validation.userId), user.restore);
 
 export default router;
